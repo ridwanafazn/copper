@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { Laporan } from '../server/app.ts';
+import { DaftarTidakDihitung } from './DaftarTidakDihitung.tsx';
 import { TabelRekap } from './TabelRekap.tsx';
 import { jam, susunTabel, ton } from './format.ts';
 
@@ -86,6 +87,7 @@ export function App() {
         <div className="mt-8 space-y-6">
           <Ringkasan data={data} />
           <TabelRekap rekap={data.rekap} />
+          <DaftarTidakDihitung data={data} />
         </div>
       )}
     </main>
