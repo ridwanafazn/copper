@@ -1,12 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { bacaCsv } from '../core/csv.ts';
-import { bukaDb, simpan } from '../core/db.ts';
+import { LOKASI_DB, bukaDb, simpan } from '../core/db.ts';
 import { hitungRekap } from '../core/rekap.ts';
 import { cetakRingkasan } from './ringkasan.ts';
-
-const LOKASI_DB = fileURLToPath(new URL('../../rekap.db', import.meta.url));
 
 const [masukan] = process.argv.slice(2);
 if (!masukan) {

@@ -1,5 +1,9 @@
 import { DatabaseSync } from 'node:sqlite';
+import { fileURLToPath } from 'node:url';
 import type { Bon, HasilBaca, TidakTerbaca } from './csv.ts';
+
+// Dipakai npm run import dan halaman web, supaya keduanya membaca file yang sama.
+export const LOKASI_DB = fileURLToPath(new URL('../../rekap.db', import.meta.url));
 
 // Yang disimpan hanya isi bon. Hari produksi dan minggu dihitung saat data dibaca,
 // jadi kalau aturan shift berubah, tidak perlu impor ulang.

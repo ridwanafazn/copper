@@ -8,16 +8,27 @@
     "node": ">=24"
   },
   "scripts": {
+    "dev": "node --watch src/server/index.ts",
     "import": "node src/cli/import.ts",
     "laporan": "node src/cli/laporan.ts",
     "test": "node --test \"test/*.test.ts\"",
     "typecheck": "tsc"
   },
   "dependencies": {
-    "csv-parse": "7.0.3"
+    "csv-parse": "7.0.3",
+    "express": "5.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "@types/express": "5.0.6",
     "@types/node": "24.19.5",
-    "typescript": "7.0.2"
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.0.2",
+    "vite": "8.4.4"
   }
 }
