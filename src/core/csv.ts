@@ -41,12 +41,20 @@ export function bacaCsv(isi: string): HasilBaca {
     const jenis = nilai('jenis').toUpperCase();
     const jumlahKg = keKg(nilai('jumlah'));
 
-    // info.lines adalah baris terakhir. Kutip yang nyasar membuat satu record memakan beberapa baris.
+    // info.lines adalah baris terakhir. Satu record bisa memakan beberapa baris.
     const barisTambahan = record.join('').match(/\r\n|\r|\n/g)?.length ?? 0;
     const baris = info.lines - barisTambahan;
 
+    // Enter di dalam keterangan boleh (Alt+Enter di Excel). Enter di kolom lain, atau yang lanjutannya
+    // berbentuk satu bon utuh, berarti ada kutip nyasar yang menelan baris lain.
+    const kutipNyasar = record.some((isian, i) => {
+      const lanjutan = isian.split(/\r\n|\r|\n/).slice(1);
+      if (lanjutan.length === 0) return false;
+      return kolom[i] !== 'keterangan' || lanjutan.some((teks) => teks.split(',').length >= kolom.length);
+    });
+
     const salah: string[] = [];
-    if (barisTambahan > 0) {
+    if (kutipNyasar) {
       salah.push(`ada tanda kutip (") yang menggabungkan baris ${baris} sampai ${info.lines}`);
     } else if (record.length !== kolom.length) {
       salah.push(`ada ${record.length} kolom, seharusnya ${kolom.length}`);

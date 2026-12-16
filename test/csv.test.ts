@@ -54,6 +54,12 @@ test('tanda kutip sebagai satuan inci tetap terbaca', () => {
   assert.equal(baca('BK-1,2026-11-02,10:00,M1,AMBIL,1.0,ganti dies 2"').bon[0]!.keterangan, 'ganti dies 2"');
 });
 
+test('Enter di dalam keterangan (Alt+Enter di Excel) tetap terbaca', () => {
+  const { bon, tidakTerbaca } = bacaCsv(`${HEADER}\r\nBK-1,2026-11-02,10:00,M1,AMBIL,1.0,"ganti dies, cek oli\nlembur"\r\n`);
+  assert.deepEqual(tidakTerbaca, []);
+  assert.equal(bon[0]!.keterangan, 'ganti dies, cek oli\nlembur');
+});
+
 test('baris kosong sisa Excel dilewati', () => {
   const { bon, tidakTerbaca } = baca(`${BAIK}\n,,,,,,\n\n,,,,,,`);
   assert.equal(bon.length, 1);
