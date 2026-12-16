@@ -8,6 +8,7 @@
     "node": ">=24"
   },
   "scripts": {
+    "import": "node src/cli/import.ts",
     "test": "node --test \"test/*.test.ts\"",
     "typecheck": "tsc"
   },
