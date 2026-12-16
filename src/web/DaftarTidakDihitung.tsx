@@ -18,13 +18,15 @@ const tombol =
 const polos = 'border-slate-200 text-slate-700 enabled:hover:bg-slate-50';
 
 export function DaftarTidakDihitung({ data }: { data: Laporan }) {
-  const [filter, setFilter] = useState<Alasan | null>(null);
+  const [pilihan, setPilihan] = useState<Alasan | null>(null);
   const [halaman, setHalaman] = useState(1);
 
   const semua = [
     ...data.tidakDihitung,
     ...data.tidakTerbaca.map((t) => ({ alasan: 'tidak terbaca' as const, bon: null, baris: t.baris, pesan: t.alasan })),
   ];
+  // Setelah ganti file, alasan yang tadi dipilih bisa saja sudah tidak ada: kembali ke Semua.
+  const filter = semua.some((s) => s.alasan === pilihan) ? pilihan : null;
   const cocok = filter ? semua.filter((s) => s.alasan === filter) : semua;
   const jumlahHalaman = Math.max(1, Math.ceil(cocok.length / PER_HALAMAN));
   const ini = Math.min(halaman, jumlahHalaman);
@@ -32,7 +34,7 @@ export function DaftarTidakDihitung({ data }: { data: Laporan }) {
   const tampil = cocok.slice(awal, awal + PER_HALAMAN);
 
   function pilih(alasan: Alasan | null) {
-    setFilter(alasan);
+    setPilihan(alasan);
     setHalaman(1);
   }
 
