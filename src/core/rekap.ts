@@ -2,7 +2,7 @@ import type { Bon } from './csv.ts';
 
 // Shift 3 selesai sebelum jam ini. Bon sebelum jam ini dihitung ke hari kemarin.
 export const BATAS_SHIFT3 = '07:00';
-
+if (!/^\d\d:\d\d$/.test(BATAS_SHIFT3)) throw new Error('BATAS_SHIFT3 harus dua digit, contoh 06:00');
 export type Alasan = 'dobel' | 'nomor sama, isi beda' | 'trial';
 export type BarisRekap = { mingguMulai: string; mesin: string; pemakaianKg: number };
 export type HasilRekap = {
