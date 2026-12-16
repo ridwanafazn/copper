@@ -40,8 +40,8 @@ export function hitungRekap(daftarBon: Bon[]): HasilRekap {
     }
     sudahAda.set(bon.noBukti, isi);
 
-    // \b = harus kata utuh, supaya "INDUSTRIAL" tidak ikut terbuang.
-    if (/\btrial\b/i.test(bon.keterangan)) {
+    // Tidak boleh diapit huruf: "TRIAL2" terbuang, "INDUSTRIAL" tetap dihitung.
+    if (/(?<![a-z])trial(?![a-z])/i.test(bon.keterangan)) {
       tidakDihitung.push({ bon, alasan: 'trial' });
       continue;
     }

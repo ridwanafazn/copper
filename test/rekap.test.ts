@@ -73,7 +73,7 @@ test('nomor sama tapi isi beda tidak dianggap dobel biasa', () => {
 });
 
 test('TRIAL tidak dihitung, apa pun huruf besar kecilnya', () => {
-  for (const keterangan of ['TRIAL', 'TRIAL dies baru', 'trial', 'dies baru (Trial)']) {
+  for (const keterangan of ['TRIAL', 'TRIAL dies baru', 'trial', 'dies baru (Trial)', 'TRIAL2', 'TRIAL_2']) {
     const { rekap, tidakDihitung } = hitungRekap([bon({ keterangan })]);
     assert.deepEqual(rekap, [], keterangan);
     assert.equal(tidakDihitung[0]!.alasan, 'trial', keterangan);
