@@ -1,0 +1,60 @@
+import type { Bon } from './csv.ts';
+
+// Shift 3 selesai sebelum jam ini. Bon sebelum jam ini dihitung ke hari kemarin.
+export const BATAS_SHIFT3 = '07:00';
+
+export type Alasan = 'dobel' | 'nomor sama, isi beda' | 'trial';
+export type BarisRekap = { mingguMulai: string; mesin: string; pemakaianKg: number };
+export type HasilRekap = {
+  rekap: BarisRekap[];
+  tidakDihitung: { bon: Bon; alasan: Alasan }[];
+};
+
+const SEHARI = 24 * 60 * 60 * 1000;
+
+function geserHari(tanggal: string, hari: number): string {
+  return new Date(Date.parse(tanggal) + hari * SEHARI).toISOString().slice(0, 10);
+}
+
+export function hariProduksi(tanggal: string, jam: string): string {
+  return jam < BATAS_SHIFT3 ? geserHari(tanggal, -1) : tanggal;
+}
+
+export function seninDari(tanggal: string): string {
+  // getUTCDay, bukan getDay: getDay ikut zona waktu laptop, Senin bisa terbaca Minggu.
+  const hari = new Date(Date.parse(tanggal)).getUTCDay(); // 0 = Minggu, 1 = Senin
+  return geserHari(tanggal, -((hari + 6) % 7));
+}
+
+export function hitungRekap(daftarBon: Bon[]): HasilRekap {
+  const sudahAda = new Map<string, string>();
+  const total = new Map<string, BarisRekap>();
+  const tidakDihitung: HasilRekap['tidakDihitung'] = [];
+
+  for (const bon of daftarBon) {
+    const isi = JSON.stringify(bon);
+    const pertama = sudahAda.get(bon.noBukti);
+    if (pertama !== undefined) {
+      tidakDihitung.push({ bon, alasan: isi === pertama ? 'dobel' : 'nomor sama, isi beda' });
+      continue;
+    }
+    sudahAda.set(bon.noBukti, isi);
+
+    // \b = harus kata utuh, supaya "INDUSTRIAL" tidak ikut terbuang.
+    if (/\btrial\b/i.test(bon.keterangan)) {
+      tidakDihitung.push({ bon, alasan: 'trial' });
+      continue;
+    }
+
+    const mingguMulai = seninDari(hariProduksi(bon.tanggal, bon.jam));
+    const kunci = `${mingguMulai} ${bon.mesin}`;
+    const baris = total.get(kunci) ?? { mingguMulai, mesin: bon.mesin, pemakaianKg: 0 };
+    baris.pemakaianKg += bon.jenis === 'RETUR' ? -bon.jumlahKg : bon.jumlahKg;
+    total.set(kunci, baris);
+  }
+
+  const rekap = [...total.values()].sort(
+    (a, b) => a.mingguMulai.localeCompare(b.mingguMulai) || a.mesin.localeCompare(b.mesin, 'en', { numeric: true }),
+  );
+  return { rekap, tidakDihitung };
+}
