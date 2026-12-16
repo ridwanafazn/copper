@@ -86,15 +86,15 @@ test('keterangan lain tetap dihitung, termasuk kata yang mengandung "trial"', ()
   }
 });
 
-test('urut menurut minggu, lalu mesin (M2 sebelum M10)', () => {
+test('urut menurut minggu, lalu mesin sebagai teks (M10 sebelum M2)', () => {
   const { rekap } = hitungRekap([
     bon({ tanggal: '2026-11-11', mesin: 'M1' }),
-    bon({ mesin: 'M10' }),
     bon({ mesin: 'M2' }),
+    bon({ mesin: 'M10' }),
   ]);
   assert.deepEqual(
     rekap.map((r) => `${r.mingguMulai} ${r.mesin}`),
-    ['2026-11-02 M2', '2026-11-02 M10', '2026-11-09 M1'],
+    ['2026-11-02 M10', '2026-11-02 M2', '2026-11-09 M1'],
   );
 });
 

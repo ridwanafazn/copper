@@ -53,10 +53,13 @@ export function hitungRekap(daftarBon: Bon[]): HasilRekap {
     total.set(kunci, baris);
   }
 
-  const rekap = [...total.values()].sort(
-    (a, b) => a.mingguMulai.localeCompare(b.mingguMulai) || a.mesin.localeCompare(b.mesin, 'en', { numeric: true }),
-  );
+  const rekap = [...total.values()].sort((a, b) => banding(a.mingguMulai, b.mingguMulai) || banding(a.mesin, b.mesin));
   return { rekap, tidakDihitung };
+}
+
+// Urutan teks biasa, sama dengan sort() di Python dan ORDER BY di SQL: M10 sebelum M2.
+function banding(a: string, b: string): number {
+  return a < b ? -1 : a > b ? 1 : 0;
 }
 
 export function keCsv(rekap: BarisRekap[]): string {
