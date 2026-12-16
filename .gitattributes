@@ -1,0 +1,3 @@
+* text=auto eol=lf
+# data dari soal disimpan byte per byte (aslinya CRLF)
+pemakaian_bahan.csv -text

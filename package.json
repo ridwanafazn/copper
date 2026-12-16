@@ -1,0 +1,21 @@
+{
+  "name": "copper",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Rekap pemakaian bahan per mesin tiap minggu",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.ts\"",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "csv-parse": "7.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "typescript": "7.0.2"
+  }
+}
