@@ -29,6 +29,8 @@ export function bukaDb(lokasi: string): DatabaseSync {
 
 // Isi lama diganti seluruhnya, dalam satu transaksi: kalau gagal di tengah, data lama tetap utuh.
 export function simpan(db: DatabaseSync, data: HasilBaca): void {
+  if (data.bon.length === 0) throw new Error('File tidak berisi satu bon pun, data lama tidak diganti');
+
   const tambahBon = db.prepare(
     'INSERT INTO bon (no_bukti, tanggal, jam, mesin, jenis, jumlah_kg, keterangan) VALUES (?, ?, ?, ?, ?, ?, ?)',
   );

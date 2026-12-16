@@ -31,6 +31,13 @@ test('impor kedua menggantikan yang pertama', () => {
   assert.deepEqual(muat(db), baru);
 });
 
+test('file yang isinya cuma header tidak menghapus data lama', () => {
+  const db = bukaDb(':memory:');
+  simpan(db, lama);
+  assert.throws(() => simpan(db, bacaCsv('no_bukti,tanggal,jam,mesin,jenis,jumlah,keterangan\n')), /data lama tidak diganti/);
+  assert.deepEqual(muat(db), lama);
+});
+
 test('impor yang gagal di tengah jalan tidak merusak data lama', () => {
   const db = bukaDb(':memory:');
   simpan(db, lama);
