@@ -9,6 +9,7 @@
   },
   "scripts": {
     "import": "node src/cli/import.ts",
+    "laporan": "node src/cli/laporan.ts",
     "test": "node --test \"test/*.test.ts\"",
     "typecheck": "tsc"
   },

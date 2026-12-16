@@ -58,3 +58,8 @@ export function hitungRekap(daftarBon: Bon[]): HasilRekap {
   );
   return { rekap, tidakDihitung };
 }
+
+export function keCsv(rekap: BarisRekap[]): string {
+  const baris = rekap.map((r) => `${r.mingguMulai},${r.mesin},${(r.pemakaianKg / 1000).toFixed(3)}`);
+  return ['minggu_mulai,mesin,pemakaian_ton', ...baris, ''].join('\n');
+}
