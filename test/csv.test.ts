@@ -46,6 +46,10 @@ test('koma di dalam tanda kutip tidak memecah kolom', () => {
   assert.equal(baca('BK-1,2026-11-02,10:00,M1,AMBIL,1.0,"lembur, ganti dies"')[0]!.keterangan, 'lembur, ganti dies');
 });
 
+test('baris kosong sisa Excel dilewati', () => {
+  assert.equal(baca('BK-1,2026-11-02,10:00,M1,AMBIL,1.0,\n,,,,,,\n\n,,,,,,').length, 1);
+});
+
 test('kolom kurang ditolak', () => {
   assert.throws(() => bacaCsv('no_bukti,tanggal\nBK-1,2026-11-02\n'), /Kolom tidak ditemukan: jam/);
 });

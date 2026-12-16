@@ -21,6 +21,7 @@ export function bacaCsv(isi: string): Bon[] {
     bom: true,
     trim: true,
     skip_empty_lines: true,
+    skip_records_with_empty_values: true, // Excel suka menyisakan baris ",,,,,,"
     info: true,
     columns: (header: string[]) => {
       const nama = header.map((h) => h.trim().toLowerCase());
