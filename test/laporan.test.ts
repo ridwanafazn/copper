@@ -25,6 +25,12 @@ test('format ton: nol, minus, dan tiga desimal', () => {
   assert.equal(baris(12450), '2026-11-02,M1,12.450');
 });
 
+test('nama mesin yang mengandung koma atau kutip tetap satu kolom', () => {
+  const baris = (mesin: string) => keCsv([{ mingguMulai: '2026-11-02', mesin, pemakaianKg: 1250 }]).split('\n')[1];
+  assert.equal(baris('M1, LINI B'), '2026-11-02,"M1, LINI B",1.250');
+  assert.equal(baris('DIES 2"'), '2026-11-02,"DIES 2""",1.250');
+});
+
 // File pembanding dibuat terpisah dengan skrip Python, bukan oleh kode ini.
 test('output untuk data asli sama persis, byte per byte', (t) => {
   const keluaran = join(folderSementara(t), 'hasil.csv');
