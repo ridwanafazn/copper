@@ -10,61 +10,75 @@ export type Bon = {
   keterangan: string;
 };
 
+export type TidakTerbaca = { baris: number; alasan: string };
+export type HasilBaca = { bon: Bon[]; tidakTerbaca: TidakTerbaca[] };
+
 const KOLOM = ['no_bukti', 'tanggal', 'jam', 'mesin', 'jenis', 'jumlah', 'keterangan'];
 
-type BarisMentah = { record: Record<string, string>; info: { lines: number } };
+type BarisMentah = { record: string[]; info: { lines: number } };
 
-export function bacaCsv(isi: string): Bon[] {
-  if (!isi.trim()) throw new Error('File CSV kosong');
-
-  const baris = parse(isi, {
+export function bacaCsv(isi: string): HasilBaca {
+  const [header, ...daftar] = parse(isi, {
     bom: true,
     trim: true,
     skip_empty_lines: true,
     skip_records_with_empty_values: true, // Excel suka menyisakan baris ",,,,,,"
+    relax_column_count: true, // jumlah kolom dicek sendiri, supaya satu baris tidak menggagalkan file
+    relax_quotes: true, // keterangan seperti: dies 2"
     info: true,
-    columns: (header: string[]) => {
-      const nama = header.map((h) => h.trim().toLowerCase());
-      const kurang = KOLOM.filter((k) => !nama.includes(k));
-      if (kurang.length > 0) throw new Error(`Kolom tidak ditemukan: ${kurang.join(', ')}`);
-      return nama;
-    },
   }) as unknown as BarisMentah[];
 
-  const hasil: Bon[] = [];
-  const masalah: string[] = [];
+  if (!header) throw new Error('File CSV kosong');
+  const kolom = header.record.map((nama) => nama.toLowerCase());
+  const kurang = KOLOM.filter((nama) => !kolom.includes(nama));
+  if (kurang.length > 0) throw new Error(`Kolom tidak ditemukan: ${kurang.join(', ')}`);
 
-  for (const { record: r, info } of baris) {
-    const jam = keJam(r.jam!);
-    const jenis = r.jenis!.toUpperCase();
-    const jumlahKg = keKg(r.jumlah!);
+  const hasil: HasilBaca = { bon: [], tidakTerbaca: [] };
+
+  for (const { record, info } of daftar) {
+    const nilai = (nama: string) => record[kolom.indexOf(nama)] ?? '';
+    const jam = keJam(nilai('jam'));
+    const jenis = nilai('jenis').toUpperCase();
+    const jumlahKg = keKg(nilai('jumlah'));
+
+    // info.lines adalah baris terakhir. Kutip yang nyasar membuat satu record memakan beberapa baris.
+    const barisTambahan = record.join('').match(/\r\n|\r|\n/g)?.length ?? 0;
+    const baris = info.lines - barisTambahan;
+
     const salah: string[] = [];
-
-    if (!r.no_bukti) salah.push('no_bukti kosong');
-    if (!tanggalValid(r.tanggal!)) salah.push(`tanggal "${r.tanggal}" bukan YYYY-MM-DD yang valid`);
-    if (jam === null) salah.push(`jam "${r.jam}" bukan HH:MM yang valid`);
-    if (!r.mesin) salah.push('mesin kosong');
-    if (jenis !== 'AMBIL' && jenis !== 'RETUR') salah.push(`jenis "${r.jenis}" bukan AMBIL atau RETUR`);
-    if (jumlahKg === null) salah.push(`jumlah "${r.jumlah}" harus kg bulat (961) atau ton dengan maksimal 3 desimal (0.764)`);
+    if (barisTambahan > 0) {
+      salah.push(`ada tanda kutip (") yang menggabungkan baris ${baris} sampai ${info.lines}`);
+    } else if (record.length !== kolom.length) {
+      salah.push(`ada ${record.length} kolom, seharusnya ${kolom.length}`);
+    } else {
+      if (!nilai('no_bukti')) salah.push('no_bukti kosong');
+      if (!tanggalValid(nilai('tanggal'))) salah.push(`tanggal "${nilai('tanggal')}" bukan YYYY-MM-DD yang valid`);
+      if (jam === null) salah.push(`jam "${nilai('jam')}" bukan HH:MM yang valid`);
+      if (!nilai('mesin')) salah.push('mesin kosong');
+      if (jenis !== 'AMBIL' && jenis !== 'RETUR') salah.push(`jenis "${nilai('jenis')}" bukan AMBIL atau RETUR`);
+      if (jumlahKg === null) salah.push(`jumlah "${nilai('jumlah')}" harus kg bulat (961) atau ton dengan maksimal 3 desimal (0.764)`);
+    }
 
     if (salah.length > 0) {
-      masalah.push(`Baris ${info.lines}: ${salah.join('; ')}`);
+      hasil.tidakTerbaca.push({ baris, alasan: salah.join('; ') });
       continue;
     }
 
-    hasil.push({
-      noBukti: r.no_bukti!,
-      tanggal: r.tanggal!,
+    hasil.bon.push({
+      noBukti: nilai('no_bukti'),
+      tanggal: nilai('tanggal'),
       jam: jam!,
-      mesin: r.mesin!.toUpperCase(),
+      mesin: nilai('mesin').toUpperCase(),
       jenis: jenis as Bon['jenis'],
       jumlahKg: jumlahKg!,
-      keterangan: r.keterangan!,
+      keterangan: nilai('keterangan'),
     });
   }
 
-  // Satu baris rusak membatalkan semuanya: rekap yang diam-diam kurang lebih berbahaya daripada error.
-  if (masalah.length > 0) throw new Error(masalah.join('\n'));
+  const pertama = hasil.tidakTerbaca[0];
+  if (hasil.bon.length === 0 && pertama) {
+    throw new Error(`Tidak ada satu pun baris yang terbaca. Baris ${pertama.baris}: ${pertama.alasan}`);
+  }
   return hasil;
 }
 

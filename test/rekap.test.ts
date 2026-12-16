@@ -101,7 +101,9 @@ test('urut menurut minggu, lalu mesin (M2 sebelum M10)', () => {
 // Angka pembanding dihitung terpisah dengan skrip Python, sebelum kode ini ditulis.
 test('data asli pemakaian_bahan.csv', () => {
   const isi = readFileSync(new URL('../pemakaian_bahan.csv', import.meta.url), 'utf8');
-  const { rekap, tidakDihitung } = hitungRekap(bacaCsv(isi));
+  const data = bacaCsv(isi);
+  assert.deepEqual(data.tidakTerbaca, []);
+  const { rekap, tidakDihitung } = hitungRekap(data.bon);
 
   assert.deepEqual(
     rekap.map((r) => [r.mingguMulai, r.mesin, r.pemakaianKg]),
