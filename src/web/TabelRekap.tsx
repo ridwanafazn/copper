@@ -1,23 +1,29 @@
 import type { BarisRekap } from '../core/rekap.ts';
 import { rentangMinggu, susunTabel, ton } from './format.ts';
+import { kartu } from './ui.tsx';
 
-const judulKolom = 'px-4 py-3 text-xs font-medium tracking-wide text-slate-500 uppercase';
+const judulKolom = 'px-4 py-3 text-xs font-medium tracking-wide text-redup uppercase';
+// Kolom minggu tetap di tempat saat tabel digeser ke samping di layar sempit.
+const lengket = 'sticky left-0 text-left';
 
-export function TabelRekap({ rekap }: { rekap: BarisRekap[] }) {
+export function TabelRekap({ rekap, bulanan }: { rekap: BarisRekap[]; bulanan: boolean }) {
   const { mesin, baris, totalMesin, total } = susunTabel(rekap);
 
   return (
-    <section className="rounded-xl border border-slate-200">
-      <div className="border-b border-slate-200 px-5 py-4">
-        <h2 className="font-semibold text-slate-900">Pemakaian per mesin</h2>
-        <p className="mt-0.5 text-sm text-slate-600">Dalam ton, Senin sampai Minggu. Bahan yang diretur sudah dikurangkan.</p>
+    <section className={`${kartu} overflow-hidden`}>
+      <div className="border-b border-garis px-5 py-4">
+        <h2 className="font-semibold">Pemakaian per mesin</h2>
+        <p className="mt-0.5 text-sm text-pretty text-redup">
+          Dalam ton, Senin sampai Minggu. Bahan yang diretur sudah dikurangkan.
+          {bulanan && ' Minggu yang menyeberang bulan ikut bulan hari Seninnya.'}
+        </p>
       </div>
 
       <div className="overflow-x-auto">
         <table className="w-full text-sm tabular-nums">
           <thead>
-            <tr>
-              <th scope="col" className={`${judulKolom} pl-5 text-left`}>Minggu</th>
+            <tr className="bg-cekung">
+              <th scope="col" className={`${judulKolom} ${lengket} bg-cekung pl-5`}>Minggu</th>
               {mesin.map((m) => (
                 <th key={m} scope="col" className={`${judulKolom} text-right`}>{m}</th>
               ))}
@@ -26,26 +32,26 @@ export function TabelRekap({ rekap }: { rekap: BarisRekap[] }) {
           </thead>
           <tbody>
             {baris.map((b) => (
-              <tr key={b.mingguMulai} className="border-t border-slate-100 transition-colors hover:bg-slate-50">
-                <th scope="row" className="py-3 pr-4 pl-5 text-left font-normal whitespace-nowrap text-slate-900">
+              <tr key={b.mingguMulai} className="group border-t border-garis transition-colors hover:bg-sorot">
+                <th scope="row" className={`${lengket} bg-kertas py-3 pr-4 pl-5 font-normal whitespace-nowrap transition-colors group-hover:bg-sorot`}>
                   {rentangMinggu(b.mingguMulai)}
                 </th>
                 {b.sel.map((kg, i) => (
-                  <td key={mesin[i]} className="px-4 py-3 text-right text-slate-900">
-                    {kg === undefined ? <span className="text-slate-500" title="Tidak ada bon">–</span> : ton(kg)}
+                  <td key={mesin[i]} className="px-4 py-3 text-right">
+                    {kg === undefined ? <span className="text-redup" title="Tidak ada bon">–</span> : ton(kg)}
                   </td>
                 ))}
-                <td className="py-3 pr-5 pl-4 text-right font-semibold text-slate-900">{ton(b.total)}</td>
+                <td className="py-3 pr-5 pl-4 text-right font-semibold">{ton(b.total)}</td>
               </tr>
             ))}
           </tbody>
           <tfoot>
-            <tr className="border-t border-slate-200 bg-slate-50 font-semibold text-slate-900">
-              <th scope="row" className="rounded-bl-xl py-3 pr-4 pl-5 text-left">Total</th>
+            <tr className="border-t border-garis bg-cekung font-semibold">
+              <th scope="row" className={`${lengket} bg-cekung py-3 pr-4 pl-5`}>Total</th>
               {totalMesin.map((kg, i) => (
                 <td key={mesin[i]} className="px-4 py-3 text-right">{ton(kg)}</td>
               ))}
-              <td className="rounded-br-xl py-3 pr-5 pl-4 text-right text-blue-700">{ton(total)}</td>
+              <td className="py-3 pr-5 pl-4 text-right text-aksen">{ton(total)}</td>
             </tr>
           </tfoot>
         </table>

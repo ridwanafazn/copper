@@ -1,23 +1,26 @@
 import { useState } from 'react';
 import type { Laporan } from '../server/app.ts';
 import { jam, tanggal, ton } from './format.ts';
+import { Ikon, kartu, tombolPolos } from './ui.tsx';
 
+const merah = 'bg-[#f2e0dc] text-[#762c20]';
 const ALASAN = {
-  dobel: { label: 'Dobel', penjelasan: 'Bon yang persis sama tercatat lebih dari sekali. Yang pertama tetap dihitung.' },
-  trial: { label: 'Trial', penjelasan: 'Keterangannya bertuliskan TRIAL.' },
-  'nomor sama, isi beda': { label: 'Nomor sama, isi beda', penjelasan: 'Nomor bonnya sudah dipakai bon lain dengan isi berbeda. Hanya yang pertama dihitung, mohon dicek.' },
-  'tidak terbaca': { label: 'Tidak terbaca', penjelasan: 'Ada isian yang salah di baris ini. Perbaiki di file, lalu unggah lagi.' },
+  dobel: { label: 'Dobel', warna: 'bg-[#f1e8d3] text-[#5f4610]', penjelasan: 'Bon yang persis sama tercatat lebih dari sekali. Yang pertama tetap dihitung.' },
+  trial: { label: 'Trial', warna: 'bg-aksen-muda text-aksen-kuat', penjelasan: 'Keterangannya bertuliskan TRIAL.' },
+  'nomor sama, isi beda': { label: 'Nomor sama, isi beda', warna: merah, penjelasan: 'Nomor bonnya sudah dipakai bon lain dengan isi berbeda. Hanya yang pertama dihitung, mohon dicek.' },
+  'tidak terbaca': { label: 'Tidak terbaca', warna: merah, penjelasan: 'Ada isian yang salah di baris ini. Perbaiki di file, lalu unggah lagi.' },
 };
 type Alasan = keyof typeof ALASAN;
 
 const PER_HALAMAN = 10;
-const judulKolom = 'px-4 py-3 text-xs font-medium tracking-wide text-slate-500 uppercase';
+const judulKolom = 'px-4 py-3 text-xs font-medium tracking-wide text-redup uppercase';
 const sel = 'px-4 py-3 whitespace-nowrap';
-const tombol =
-  'rounded-lg border px-3 py-1.5 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-40';
-const polos = 'border-slate-200 text-slate-700 enabled:hover:bg-slate-50';
+const chip =
+  'inline-flex min-h-11 items-center gap-1.5 rounded-lg border px-3 text-sm transition-[color,background-color,border-color,transform] duration-150 enabled:active:translate-y-px disabled:opacity-40 sm:min-h-9';
+const chipAktif = 'border-aksen bg-aksen text-white';
+const chipPasif = 'border-garis bg-kertas enabled:hover:border-aksen enabled:hover:text-aksen-kuat';
 
-export function DaftarTidakDihitung({ data }: { data: Laporan }) {
+export function DaftarTidakDihitung({ data, periode }: { data: Laporan; periode: string }) {
   const [pilihan, setPilihan] = useState<Alasan | null>(null);
   const [halaman, setHalaman] = useState(1);
 
@@ -45,25 +48,25 @@ export function DaftarTidakDihitung({ data }: { data: Laporan }) {
       aria-pressed={filter === alasan}
       disabled={jumlah === 0}
       onClick={() => pilih(alasan)}
-      className={`${tombol} ${filter === alasan ? 'border-blue-600 bg-blue-50 text-blue-800' : polos}`}
+      className={`${chip} ${filter === alasan ? chipAktif : chipPasif}`}
     >
       {label} <span className="tabular-nums">({jumlah})</span>
     </button>
   );
 
   return (
-    <section className="rounded-xl border border-slate-200">
-      <div className="border-b border-slate-200 px-5 py-4">
-        <h2 className="font-semibold text-slate-900">Bon yang tidak dihitung</h2>
+    <section className={`${kartu} overflow-hidden`}>
+      <div className="border-b border-garis px-5 py-4">
+        <h2 className="font-semibold">Bon yang tidak dihitung</h2>
         {semua.length === 0 ? (
-          <p className="mt-0.5 text-sm text-slate-600">Semua bon di file ini ikut dihitung.</p>
+          <p className="mt-0.5 text-sm text-redup">Semua bon di {periode || 'file ini'} ikut dihitung.</p>
         ) : (
           <>
             <div role="group" aria-label="Saring menurut alasan" className="mt-3 flex flex-wrap gap-2">
               {saring(null, 'Semua', semua.length)}
               {(Object.keys(ALASAN) as Alasan[]).map((a) => saring(a, ALASAN[a].label, semua.filter((s) => s.alasan === a).length))}
             </div>
-            {filter && <p className="mt-3 text-sm text-slate-600">{ALASAN[filter].penjelasan}</p>}
+            {filter && <p className="mt-3 text-sm text-pretty text-redup">{ALASAN[filter].penjelasan}</p>}
           </>
         )}
       </div>
@@ -73,7 +76,7 @@ export function DaftarTidakDihitung({ data }: { data: Laporan }) {
           <div className="overflow-x-auto">
             <table className="w-full text-sm tabular-nums">
               <thead>
-                <tr>
+                <tr className="bg-cekung">
                   <th scope="col" className={`${judulKolom} pl-5 text-left`}>Alasan</th>
                   <th scope="col" className={`${judulKolom} text-left`}>No. bon</th>
                   <th scope="col" className={`${judulKolom} text-left`}>Tanggal</th>
@@ -86,8 +89,10 @@ export function DaftarTidakDihitung({ data }: { data: Laporan }) {
               </thead>
               <tbody>
                 {tampil.map((s, i) => (
-                  <tr key={awal + i} className="border-t border-slate-100 text-slate-900">
-                    <td className={`${sel} pl-5`}>{ALASAN[s.alasan].label}</td>
+                  <tr key={awal + i} className="border-t border-garis transition-colors hover:bg-sorot">
+                    <td className={`${sel} pl-5`}>
+                      <span className={`inline-block rounded-md px-2 py-0.5 text-xs font-medium ${ALASAN[s.alasan].warna}`}>{ALASAN[s.alasan].label}</span>
+                    </td>
                     {s.bon ? (
                       <>
                         <td className={sel}>{s.bon.noBukti}</td>
@@ -99,7 +104,7 @@ export function DaftarTidakDihitung({ data }: { data: Laporan }) {
                         <td className="min-w-32 py-3 pr-5 pl-4">{s.bon.keterangan}</td>
                       </>
                     ) : (
-                      <td colSpan={7} className="py-3 pr-5 pl-4">
+                      <td colSpan={7} className="min-w-64 py-3 pr-5 pl-4">
                         Baris {s.baris} di file: {s.pesan}
                       </td>
                     )}
@@ -110,16 +115,18 @@ export function DaftarTidakDihitung({ data }: { data: Laporan }) {
           </div>
 
           {jumlahHalaman > 1 && (
-            <nav aria-label="Halaman" className="flex items-center justify-between gap-3 border-t border-slate-200 px-5 py-3">
-              <p className="text-sm text-slate-600 tabular-nums">
+            <nav aria-label="Halaman" className="flex flex-col gap-3 border-t border-garis px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-sm text-redup tabular-nums">
                 {awal + 1}–{awal + tampil.length} dari {cocok.length}
               </p>
-              <div className="flex gap-2">
-                <button type="button" className={`${tombol} ${polos}`} disabled={ini === 1} onClick={() => setHalaman(ini - 1)}>
+              <div className="grid grid-cols-2 gap-2 sm:flex">
+                <button type="button" className={tombolPolos} disabled={ini === 1} onClick={() => setHalaman(ini - 1)}>
+                  <Ikon nama="kiri" className="size-4" />
                   Sebelumnya
                 </button>
-                <button type="button" className={`${tombol} ${polos}`} disabled={ini === jumlahHalaman} onClick={() => setHalaman(ini + 1)}>
+                <button type="button" className={tombolPolos} disabled={ini === jumlahHalaman} onClick={() => setHalaman(ini + 1)}>
                   Berikutnya
+                  <Ikon nama="kanan" className="size-4" />
                 </button>
               </div>
             </nav>
