@@ -7,6 +7,7 @@ export type Alasan = 'dobel' | 'nomor sama, isi beda' | 'trial';
 export type BarisRekap = { mingguMulai: string; mesin: string; pemakaianKg: number; jumlahBon: number };
 export type HasilRekap = {
   rekap: BarisRekap[];
+  dihitung: { bon: Bon; mingguMulai: string }[];
   tidakDihitung: { bon: Bon; alasan: Alasan }[];
 };
 
@@ -29,6 +30,7 @@ export function seninDari(tanggal: string): string {
 export function hitungRekap(daftarBon: Bon[]): HasilRekap {
   const sudahAda = new Map<string, string>();
   const total = new Map<string, BarisRekap>();
+  const dihitung: HasilRekap['dihitung'] = [];
   const tidakDihitung: HasilRekap['tidakDihitung'] = [];
 
   for (const bon of daftarBon) {
@@ -52,10 +54,11 @@ export function hitungRekap(daftarBon: Bon[]): HasilRekap {
     baris.pemakaianKg += bon.jenis === 'RETUR' ? -bon.jumlahKg : bon.jumlahKg;
     baris.jumlahBon += 1;
     total.set(kunci, baris);
+    dihitung.push({ bon, mingguMulai });
   }
 
   const rekap = [...total.values()].sort((a, b) => banding(a.mingguMulai, b.mingguMulai) || banding(a.mesin, b.mesin));
-  return { rekap, tidakDihitung };
+  return { rekap, dihitung, tidakDihitung };
 }
 
 // Urutan teks biasa, sama dengan sort() di Python dan ORDER BY di SQL: M10 sebelum M2.

@@ -103,7 +103,7 @@ test('data asli pemakaian_bahan.csv', () => {
   const isi = readFileSync(new URL('../pemakaian_bahan.csv', import.meta.url), 'utf8');
   const data = bacaCsv(isi);
   assert.deepEqual(data.tidakTerbaca, []);
-  const { rekap, tidakDihitung } = hitungRekap(data.bon);
+  const { rekap, dihitung, tidakDihitung } = hitungRekap(data.bon);
 
   assert.deepEqual(
     rekap.map((r) => [r.mingguMulai, r.mesin, r.pemakaianKg]),
@@ -118,4 +118,13 @@ test('data asli pemakaian_bahan.csv', () => {
   assert.equal(tidakDihitung.filter((t) => t.alasan === 'trial').length, 8);
   assert.equal(tidakDihitung.length, 17);
   assert.equal(rekap.reduce((n, r) => n + r.jumlahBon, 0), 466);
+
+  // Daftar bon yang dihitung, kalau dijumlahkan lagi per minggu dan mesin, harus persis sama dengan rekap.
+  assert.equal(dihitung.length, 466);
+  const ulang = new Map<string, number>();
+  for (const { bon, mingguMulai } of dihitung) {
+    const kunci = `${mingguMulai} ${bon.mesin}`;
+    ulang.set(kunci, (ulang.get(kunci) ?? 0) + (bon.jenis === 'RETUR' ? -bon.jumlahKg : bon.jumlahKg));
+  }
+  assert.deepEqual(ulang, new Map(rekap.map((r) => [`${r.mingguMulai} ${r.mesin}`, r.pemakaianKg])));
 });

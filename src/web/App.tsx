@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { Laporan } from '../server/app.ts';
-import { DaftarTidakDihitung } from './DaftarTidakDihitung.tsx';
+import { DaftarBon } from './DaftarBon.tsx';
 import { TabelRekap } from './TabelRekap.tsx';
 import { jam, namaBulan, pilihanBulan, saringBulan, susunTabel, ton } from './format.ts';
 import { Ikon, kartu, tombolPolos, tombolUtama } from './ui.tsx';
@@ -18,6 +18,7 @@ export function App() {
   const [galat, setGalat] = useState('');
   const [pesan, setPesan] = useState('');
   const [sibuk, setSibuk] = useState(false);
+  const [unggahanKe, setUnggahanKe] = useState(0);
 
   useEffect(() => {
     minta('/api/rekap').then(setData, (e: Error) => setGalat(`Data tidak bisa dimuat: ${e.message}`));
@@ -35,6 +36,7 @@ export function App() {
     try {
       setData(await minta('/api/unggah', { method: 'POST', headers: { 'Content-Type': 'text/csv' }, body: await file.text() }));
       setBulan('');
+      setUnggahanKe((n) => n + 1);
       setPesan(`${file.name} sudah masuk.`);
     } catch (e) {
       setGalat(`${file.name} tidak bisa dipakai, data tidak berubah. ${(e as Error).message}`);
@@ -118,7 +120,7 @@ export function App() {
         </section>
       )}
 
-      {!!data?.jumlahBon && <Isi data={data} bulan={bulan} semuaBulan={() => setBulan('')} />}
+      {!!data?.jumlahBon && <Isi key={unggahanKe} data={data} bulan={bulan} semuaBulan={() => setBulan('')} />}
     </main>
   );
 }
@@ -151,8 +153,8 @@ function Isi({ data, bulan, semuaBulan }: { data: Laporan; bulan: string; semuaB
         </p>
       )}
       {tampil.rekap.length > 0 && <TabelRekap rekap={tampil.rekap} bulanan={!!bulan} />}
-      {/* key: ganti bulan mengembalikan filter alasan dan halaman ke awal */}
-      <DaftarTidakDihitung key={bulan} data={tampil} periode={periode} />
+      {/* key: ganti bulan mengembalikan tab, filter, dan halaman ke awal */}
+      <DaftarBon key={bulan} data={tampil} periode={periode} />
     </div>
   );
 }

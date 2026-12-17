@@ -26,7 +26,7 @@ async function jalankan(t: TestContext) {
 
 test('sebelum ada file yang diunggah, rekapnya kosong', async (t) => {
   const { ambil } = await jalankan(t);
-  assert.deepEqual(await ambil(), { rekap: [], tidakDihitung: [], tidakTerbaca: [], jumlahBon: 0, batasShift3: BATAS_SHIFT3 });
+  assert.deepEqual(await ambil(), { rekap: [], dihitung: [], tidakDihitung: [], tidakTerbaca: [], jumlahBon: 0, batasShift3: BATAS_SHIFT3 });
 });
 
 test('setelah unggah, rekap di API sama dengan hasil hitungRekap', async (t) => {

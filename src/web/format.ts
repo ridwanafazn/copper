@@ -24,6 +24,7 @@ export function saringBulan(data: Laporan, bulan: string): Laporan {
   return {
     ...data,
     rekap: data.rekap.filter((r) => bulanMinggu(r.mingguMulai) === bulan),
+    dihitung: data.dihitung.filter((d) => bulanMinggu(d.mingguMulai) === bulan),
     tidakDihitung: data.tidakDihitung.filter((t) => bulanBon(t.bon.tanggal, t.bon.jam) === bulan),
     tidakTerbaca: [], // tidak punya tanggal, jadi hanya tampil di Semua bulan
   };

@@ -56,6 +56,7 @@ test('filter bulan: satu minggu utuh masuk ke bulan hari Seninnya', () => {
 
   const november = saringBulan(data, '2026-11');
   assert.deepEqual(november.rekap, [{ mingguMulai: '2026-11-30', mesin: 'M1', pemakaianKg: 2000, jumlahBon: 2 }]);
+  assert.deepEqual(november.dihitung.map((d) => d.bon.noBukti), ['A', 'C']);
   assert.deepEqual(november.tidakDihitung.map((t) => t.bon.noBukti), ['B']);
   assert.deepEqual(november.tidakTerbaca, []);
 
