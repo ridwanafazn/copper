@@ -128,3 +128,28 @@ test('data asli pemakaian_bahan.csv', () => {
   }
   assert.deepEqual(ulang, new Map(rekap.map((r) => [`${r.mingguMulai} ${r.mesin}`, r.pemakaianKg])));
 });
+
+test('bon TRIAL tidak memesan nomor: bon asli bernomor sama yang datang sesudahnya tetap dihitung', () => {
+  const trial = bon({ jumlahKg: 500, keterangan: 'TRIAL' });
+  const asli = { ...trial, jumlahKg: 900, keterangan: '' };
+  const { rekap, tidakDihitung } = hitungRekap([trial, asli]);
+  assert.deepEqual(rekap.map((r) => [r.pemakaianKg, r.jumlahBon]), [[900, 1]]);
+  assert.deepEqual(tidakDihitung, [{ bon: trial, alasan: 'trial' }]);
+});
+
+test('bon TRIAL yang tercatat dua kali: dua-duanya trial, bukan dobel', () => {
+  const trial = bon({ keterangan: 'TRIAL' });
+  const { tidakDihitung } = hitungRekap([trial, { ...trial }]);
+  assert.deepEqual(tidakDihitung.map((t) => t.alasan), ['trial', 'trial']);
+});
+
+test('nomor bon tidak membedakan huruf besar kecil', () => {
+  const data = bacaCsv(
+    'no_bukti,tanggal,jam,mesin,jenis,jumlah,keterangan\n' +
+      'K-3,2026-11-03,11:00,M3,AMBIL,700,\n' +
+      'k-3,2026-11-03,11:00,M3,AMBIL,700,\n',
+  );
+  const { rekap, tidakDihitung } = hitungRekap(data.bon);
+  assert.deepEqual(rekap.map((r) => [r.pemakaianKg, r.jumlahBon]), [[700, 1]]);
+  assert.deepEqual(tidakDihitung.map((t) => [t.bon.noBukti, t.alasan]), [['K-3', 'dobel']]);
+});

@@ -73,7 +73,7 @@ export function bacaCsv(isi: string): HasilBaca {
     }
 
     hasil.bon.push({
-      noBukti: nilai('no_bukti'),
+      noBukti: nilai('no_bukti').toUpperCase(),
       tanggal: nilai('tanggal'),
       jam: jam!,
       mesin: nilai('mesin').toUpperCase(),

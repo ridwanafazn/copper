@@ -34,6 +34,13 @@ export function hitungRekap(daftarBon: Bon[]): HasilRekap {
   const tidakDihitung: HasilRekap['tidakDihitung'] = [];
 
   for (const bon of daftarBon) {
+    // Dicek sebelum nomor bon, supaya bon trial tidak memesan nomor yang dipakai bon asli sesudahnya.
+    // Tidak boleh diapit huruf: "TRIAL2" terbuang, "INDUSTRIAL" tetap dihitung.
+    if (/(?<![a-z])trial(?![a-z])/i.test(bon.keterangan)) {
+      tidakDihitung.push({ bon, alasan: 'trial' });
+      continue;
+    }
+
     const isi = JSON.stringify(bon);
     const pertama = sudahAda.get(bon.noBukti);
     if (pertama !== undefined) {
@@ -41,12 +48,6 @@ export function hitungRekap(daftarBon: Bon[]): HasilRekap {
       continue;
     }
     sudahAda.set(bon.noBukti, isi);
-
-    // Tidak boleh diapit huruf: "TRIAL2" terbuang, "INDUSTRIAL" tetap dihitung.
-    if (/(?<![a-z])trial(?![a-z])/i.test(bon.keterangan)) {
-      tidakDihitung.push({ bon, alasan: 'trial' });
-      continue;
-    }
 
     const mingguMulai = seninDari(hariProduksi(bon.tanggal, bon.jam));
     const kunci = `${mingguMulai} ${bon.mesin}`;
