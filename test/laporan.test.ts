@@ -18,7 +18,7 @@ function folderSementara(t: TestContext): string {
 }
 
 test('format ton: nol, minus, dan tiga desimal', () => {
-  const baris = (pemakaianKg: number) => keCsv([{ mingguMulai: '2026-11-02', mesin: 'M1', pemakaianKg }]).split('\n')[1];
+  const baris = (pemakaianKg: number) => keCsv([{ mingguMulai: '2026-11-02', mesin: 'M1', pemakaianKg, jumlahBon: 1 }]).split('\n')[1];
   assert.equal(baris(0), '2026-11-02,M1,0.000');
   assert.equal(baris(-231), '2026-11-02,M1,-0.231');
   assert.equal(baris(1005), '2026-11-02,M1,1.005');
@@ -26,7 +26,7 @@ test('format ton: nol, minus, dan tiga desimal', () => {
 });
 
 test('nama mesin yang mengandung koma atau kutip tetap satu kolom', () => {
-  const baris = (mesin: string) => keCsv([{ mingguMulai: '2026-11-02', mesin, pemakaianKg: 1250 }]).split('\n')[1];
+  const baris = (mesin: string) => keCsv([{ mingguMulai: '2026-11-02', mesin, pemakaianKg: 1250, jumlahBon: 1 }]).split('\n')[1];
   assert.equal(baris('M1, LINI B'), '2026-11-02,"M1, LINI B",1.250');
   assert.equal(baris('DIES 2"'), '2026-11-02,"DIES 2""",1.250');
 });

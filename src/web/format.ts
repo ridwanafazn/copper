@@ -1,4 +1,5 @@
-import type { BarisRekap } from '../core/rekap.ts';
+import { type BarisRekap, hariProduksi, seninDari } from '../core/rekap.ts';
+import type { Laporan } from '../server/app.ts';
 
 // timeZone UTC: tanggal dari server tidak punya jam, jangan sampai bergeser karena zona waktu laptop.
 const bentukTanggal = new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
@@ -9,6 +10,39 @@ export const ton = (kg: number) => bentukTon.format(kg / 1000);
 export const jam = (hhmm: string) => hhmm.replace(':', '.');
 export const tanggal = (iso: string) => bentukTanggal.format(Date.parse(iso));
 export const rentangMinggu = (senin: string) => bentukTanggal.formatRange(Date.parse(senin), Date.parse(senin) + ENAM_HARI);
+
+const bentukBulan = new Intl.DateTimeFormat('id-ID', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+export const namaBulan = (bulan: string) => bentukBulan.format(Date.parse(`${bulan}-01`));
+
+// Satu minggu bisa milik dua bulan. Seluruh minggu masuk ke bulan hari Seninnya, supaya angka mingguan tidak terpotong.
+const bulanMinggu = (senin: string) => senin.slice(0, 7);
+const bulanBon = (tgl: string, waktu: string) => bulanMinggu(seninDari(hariProduksi(tgl, waktu)));
+
+// bulan '' berarti semua bulan.
+export function saringBulan(data: Laporan, bulan: string): Laporan {
+  if (!bulan) return data;
+  return {
+    ...data,
+    rekap: data.rekap.filter((r) => bulanMinggu(r.mingguMulai) === bulan),
+    tidakDihitung: data.tidakDihitung.filter((t) => bulanBon(t.bon.tanggal, t.bon.jam) === bulan),
+    tidakTerbaca: [], // tidak punya tanggal, jadi hanya tampil di Semua bulan
+  };
+}
+
+// Dua belas bulan untuk tiap tahun yang ada di data, supaya bulan yang kosong pun bisa dipilih.
+export function pilihanBulan(data: Laporan) {
+  const ada = new Set([
+    ...data.rekap.map((r) => bulanMinggu(r.mingguMulai)),
+    ...data.tidakDihitung.map((t) => bulanBon(t.bon.tanggal, t.bon.jam)),
+  ]);
+  const tahun = [...new Set([...ada].map((b) => b.slice(0, 4)))].sort();
+  return tahun.flatMap((t) =>
+    Array.from({ length: 12 }, (_, i) => {
+      const nilai = `${t}-${String(i + 1).padStart(2, '0')}`;
+      return { nilai, ada: ada.has(nilai) };
+    }),
+  );
+}
 
 const jumlahkan = (angka: number[]) => angka.reduce((a, b) => a + b, 0);
 

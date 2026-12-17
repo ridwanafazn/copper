@@ -54,7 +54,7 @@ test('retur mengurangi, dan habis persis hasilnya 0', () => {
     bon({ jenis: 'RETUR', jumlahKg: 100 }),
     bon({ jenis: 'RETUR', jumlahKg: 200 }),
   ]);
-  assert.deepEqual(rekap, [{ mingguMulai: '2026-11-02', mesin: 'M1', pemakaianKg: 0 }]);
+  assert.deepEqual(rekap, [{ mingguMulai: '2026-11-02', mesin: 'M1', pemakaianKg: 0, jumlahBon: 3 }]);
 });
 
 test('bon yang sama persis dihitung sekali', () => {
@@ -117,4 +117,5 @@ test('data asli pemakaian_bahan.csv', () => {
   assert.equal(tidakDihitung.filter((t) => t.alasan === 'dobel').length, 9);
   assert.equal(tidakDihitung.filter((t) => t.alasan === 'trial').length, 8);
   assert.equal(tidakDihitung.length, 17);
+  assert.equal(rekap.reduce((n, r) => n + r.jumlahBon, 0), 466);
 });

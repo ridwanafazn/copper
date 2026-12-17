@@ -4,7 +4,7 @@ import type { Bon } from './csv.ts';
 export const BATAS_SHIFT3 = '07:00';
 if (!/^\d\d:\d\d$/.test(BATAS_SHIFT3)) throw new Error('BATAS_SHIFT3 harus dua digit, contoh 06:00');
 export type Alasan = 'dobel' | 'nomor sama, isi beda' | 'trial';
-export type BarisRekap = { mingguMulai: string; mesin: string; pemakaianKg: number };
+export type BarisRekap = { mingguMulai: string; mesin: string; pemakaianKg: number; jumlahBon: number };
 export type HasilRekap = {
   rekap: BarisRekap[];
   tidakDihitung: { bon: Bon; alasan: Alasan }[];
@@ -48,8 +48,9 @@ export function hitungRekap(daftarBon: Bon[]): HasilRekap {
 
     const mingguMulai = seninDari(hariProduksi(bon.tanggal, bon.jam));
     const kunci = `${mingguMulai} ${bon.mesin}`;
-    const baris = total.get(kunci) ?? { mingguMulai, mesin: bon.mesin, pemakaianKg: 0 };
+    const baris = total.get(kunci) ?? { mingguMulai, mesin: bon.mesin, pemakaianKg: 0, jumlahBon: 0 };
     baris.pemakaianKg += bon.jenis === 'RETUR' ? -bon.jumlahKg : bon.jumlahKg;
+    baris.jumlahBon += 1;
     total.set(kunci, baris);
   }
 
