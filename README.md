@@ -65,6 +65,7 @@ Kalau port 5173 sedang dipakai program lain, jalankan dengan port lain. PowerShe
 - Bon yang sama persis dihitung satu kali. Kalau nomornya sama tapi isinya beda, hanya yang pertama dihitung dan sisanya ditampilkan untuk dicek.
 - Jumlah yang memakai titik dibaca sebagai ton (`0.764`), yang tanpa titik sebagai kg (`961`).
 - Mesin diurutkan sebagai teks, jadi `M10` muncul sebelum `M2`.
+- Filter bulan di halaman web memasukkan satu minggu utuh ke bulan hari Seninnya: minggu 30 November sampai 6 Desember ikut November. `output.csv` tidak terpengaruh filter ini.
 
 Alasan aturan-aturan ini ada di [CATATAN.md](CATATAN.md).
 

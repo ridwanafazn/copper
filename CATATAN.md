@@ -88,11 +88,10 @@ ya, lanjutkan
 - Keenam bon 30 November tercatat sebelum 07.00, jadi masuk minggu 23 sampai 29 November. Itu sebabnya tidak ada rekap minggu 30 November.
 - Dua bon tertulis `1.000`. Kalau file disimpan ulang di Excel, itu jadi `1` dan terbaca 1 kg. Belum saya tangani.
 
-Satu asumsi lagi: soal tidak bilang cara mengurutkan mesin. Saya pakai urutan teks, jadi `M10` muncul sebelum `M2`.
+Dua asumsi lagi yang bukan dari data: mesin diurutkan sebagai teks (`M10` sebelum `M2`), dan di filter bulan satu minggu utuh ikut bulan hari Seninnya, supaya angka mingguan tidak terpotong.
 
 ## 4. Yang sengaja tidak saya bangun
 
-- **Filter bulan.** Satu minggu bisa milik dua bulan, jadi "rekap November" butuh aturan yang tidak diminta.
 - **Login dan deployment.** Soal bilang tidak perlu.
 - **Kolom satuan.** Aturan titik sudah cukup untuk file ini.
 - **Tanggal berlaku aturan shift**, supaya minggu lama tidak ikut berubah saat jam shift diganti. Soal minta ini cukup dijelaskan di video.
