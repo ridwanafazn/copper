@@ -3,17 +3,17 @@ import type { Laporan } from '../server/app.ts';
 import { jam, tanggal, ton } from './format.ts';
 import { Ikon, kartu, tombolPolos } from './ui.tsx';
 
-const merah = 'bg-[#f2e0dc] text-[#762c20]';
+const merah = 'bg-[#a31616] text-white';
 const ALASAN = {
-  dobel: { label: 'Dobel', warna: 'bg-[#f1e8d3] text-[#5f4610]', penjelasan: 'Bon yang persis sama tercatat lebih dari sekali. Yang pertama tetap dihitung.' },
-  trial: { label: 'Trial', warna: 'bg-aksen-muda text-aksen-kuat', penjelasan: 'Keterangannya bertuliskan TRIAL.' },
+  dobel: { label: 'Dobel', warna: 'bg-[#854605] text-white', penjelasan: 'Bon yang persis sama tercatat lebih dari sekali. Yang pertama tetap dihitung.' },
+  trial: { label: 'Trial', warna: 'bg-aksen text-white', penjelasan: 'Keterangannya bertuliskan TRIAL.' },
   'nomor sama, isi beda': { label: 'Nomor sama, isi beda', warna: merah, penjelasan: 'Nomor bonnya sudah dipakai bon lain dengan isi berbeda. Hanya yang pertama dihitung, mohon dicek.' },
   'tidak terbaca': { label: 'Tidak terbaca', warna: merah, penjelasan: 'Ada isian yang salah di baris ini. Perbaiki di file, lalu unggah lagi.' },
 };
 type Alasan = keyof typeof ALASAN;
 
 const PER_HALAMAN = 10;
-const judulKolom = 'px-4 py-3 text-xs font-medium tracking-wide text-redup uppercase';
+const judulKolom = 'px-4 py-3 text-xs font-medium tracking-wide text-white uppercase';
 const sel = 'px-4 py-3 whitespace-nowrap';
 const chip =
   'inline-flex min-h-11 items-center gap-1.5 rounded-lg border px-3 text-sm transition-[color,background-color,border-color,transform] duration-150 enabled:active:translate-y-px disabled:opacity-40 sm:min-h-9';
@@ -76,7 +76,7 @@ export function DaftarTidakDihitung({ data, periode }: { data: Laporan; periode:
           <div className="overflow-x-auto">
             <table className="w-full text-sm tabular-nums">
               <thead>
-                <tr className="bg-cekung">
+                <tr className="bg-kepala">
                   <th scope="col" className={`${judulKolom} pl-5 text-left`}>Alasan</th>
                   <th scope="col" className={`${judulKolom} text-left`}>No. bon</th>
                   <th scope="col" className={`${judulKolom} text-left`}>Tanggal</th>

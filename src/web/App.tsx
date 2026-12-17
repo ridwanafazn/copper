@@ -86,13 +86,13 @@ export function App() {
       </header>
 
       {galat && (
-        <div role="alert" className="mt-6 flex items-start gap-3 rounded-lg border border-[#e2c4be] bg-[#f6e9e6] px-4 py-3 text-sm text-[#762c20]">
+        <div role="alert" className="mt-6 flex items-start gap-3 rounded-lg border border-[#a31616] bg-[#fbdedc] px-4 py-3 text-sm text-[#6f0c0c]">
           <Ikon nama="peringatan" className="size-5 shrink-0" />
           <p className="min-w-0 break-words">{galat}</p>
         </div>
       )}
       {pesan && (
-        <div role="status" className="mt-6 flex items-center gap-3 rounded-lg border border-[#c5d8c9] bg-[#e7efe8] py-1 pr-1 pl-4 text-sm text-[#27472e]">
+        <div role="status" className="mt-6 flex items-center gap-3 rounded-lg border border-[#14602a] bg-[#d5ecda] py-1 pr-1 pl-4 text-sm text-[#0c3d1a]">
           <Ikon nama="centang" className="size-5 shrink-0" />
           <p className="min-w-0 flex-1 break-words">{pesan}</p>
           <button type="button" aria-label="Tutup pesan" onClick={() => setPesan('')} className="grid size-11 shrink-0 place-items-center rounded-md transition-colors hover:bg-black/5 active:bg-black/10">
