@@ -1,7 +1,16 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { hitungRekap } from '../src/core/rekap.ts';
-import { pilihanBulan, saringBulan, susunTabel, ton } from '../src/web/format.ts';
+import { kaliMuncul, pilihanBulan, saringBulan, susunTabel, ton } from '../src/web/format.ts';
+
+test('bon dobel: dihitung sekali berapa kali pun munculnya, dan jumlah munculnya benar', () => {
+  const bon = (noBukti: string, jumlahKg = 1000) =>
+    ({ noBukti, tanggal: '2026-11-03', jam: '10:00', mesin: 'M1', jenis: 'AMBIL' as const, jumlahKg, keterangan: '' });
+  const hasil = hitungRekap([bon('A'), bon('A'), bon('A'), bon('B'), bon('B'), bon('C'), bon('C', 900)]);
+
+  assert.deepEqual(hasil.rekap.map((r) => [r.jumlahBon, r.pemakaianKg]), [[3, 3000]], 'A, B, C masing-masing sekali');
+  assert.deepEqual([...kaliMuncul(hasil.tidakDihitung)], [['A', 3], ['B', 2]], 'C nomornya sama tapi isinya beda, bukan dobel');
+});
 
 test('angka di web memakai koma desimal', () => {
   assert.equal(ton(28731), '28,731');

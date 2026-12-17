@@ -44,6 +44,15 @@ export function pilihanBulan(data: Laporan) {
   );
 }
 
+// Berapa kali satu bon tercatat di file: yang pertama, ditambah tiap salinannya yang persis sama.
+export function kaliMuncul(tidakDihitung: Laporan['tidakDihitung']) {
+  const kali = new Map<string, number>();
+  for (const { bon, alasan } of tidakDihitung) {
+    if (alasan === 'dobel') kali.set(bon.noBukti, (kali.get(bon.noBukti) ?? 1) + 1);
+  }
+  return kali;
+}
+
 const jumlahkan = (angka: number[]) => angka.reduce((a, b) => a + b, 0);
 
 // Daftar {minggu, mesin, kg} dari server disusun jadi tabel: minggu ke bawah, mesin ke samping.

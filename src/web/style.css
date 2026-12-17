@@ -4,26 +4,26 @@
 @theme {
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
 
-  --color-lantai: #d8dde6;
-  --color-kertas: #ffffff;
-  --color-cekung: #e4e9f1;
-  --color-sorot: #dfe9f9;
-  --color-garis: #b4bdcb;
-  --color-tinta: #0a101c;
-  --color-redup: #313c4e;
-  --color-kepala: #131e33;
-  --color-aksen: #0b3b82;
-  --color-aksen-kuat: #072a60;
-  --color-aksen-muda: #c9dbf6;
+  --color-lantai: #f3f3ee;
+  --color-kertas: #fdfdfb;
+  --color-cekung: #f7f7f3;
+  --color-sorot: #efefe8;
+  --color-garis: #e3e3db;
+  --color-tinta: #20201d;
+  --color-redup: #5c5c55;
+  /* Satu-satunya warna di luar netral, hanya untuk aksi utama dan fokus. */
+  --color-aksen: #c2410c;
+  --color-aksen-kuat: #9a3412;
+  --color-aksen-muda: #f8e1d5;
 
-  --shadow-kartu: 0 1px 2px rgb(10 16 28 / 0.12), 0 12px 26px -14px rgb(10 16 28 / 0.48);
-  --shadow-tombol: 0 1px 2px rgb(10 16 28 / 0.26);
+  --shadow-kartu: 0 1px 2px rgb(32 32 29 / 0.04), 0 8px 20px -16px rgb(32 32 29 / 0.18);
+  --shadow-tombol: 0 1px 2px rgb(32 32 29 / 0.08);
 }
 
 @layer base {
   :root {
     color-scheme: light;
-    scrollbar-color: #748094 transparent;
+    scrollbar-color: #c6c6bc transparent;
     accent-color: var(--color-aksen);
     caret-color: var(--color-aksen);
   }

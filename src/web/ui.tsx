@@ -5,7 +5,7 @@ const tombol =
 
 export const tombolUtama = `${tombol} shrink-0 cursor-pointer bg-aksen px-4 text-white hover:bg-aksen-kuat active:translate-y-px active:shadow-none has-disabled:cursor-wait has-disabled:opacity-70 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-aksen`;
 
-export const tombolPolos = `${tombol} border border-garis bg-kertas px-3 enabled:hover:border-aksen enabled:hover:text-aksen-kuat enabled:active:translate-y-px enabled:active:bg-sorot enabled:active:shadow-none disabled:opacity-40 disabled:shadow-none sm:min-h-10`;
+export const tombolPolos = `${tombol} border border-garis bg-kertas px-3 enabled:hover:border-tinta enabled:active:translate-y-px enabled:active:bg-sorot enabled:active:shadow-none disabled:opacity-40 disabled:shadow-none sm:min-h-10`;
 
 const JALUR = {
   unggah: 'M12 16V4m0 0-4 4m4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3',

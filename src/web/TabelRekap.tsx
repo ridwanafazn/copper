@@ -2,7 +2,7 @@ import type { BarisRekap } from '../core/rekap.ts';
 import { rentangMinggu, susunTabel, ton } from './format.ts';
 import { kartu } from './ui.tsx';
 
-const judulKolom = 'px-4 py-3 text-xs font-medium tracking-wide text-white uppercase';
+const judulKolom = 'px-4 py-3 text-xs font-medium tracking-wide text-redup uppercase';
 // Kolom minggu tetap di tempat saat tabel digeser ke samping di layar sempit.
 const lengket = 'sticky left-0 text-left';
 
@@ -22,8 +22,8 @@ export function TabelRekap({ rekap, bulanan }: { rekap: BarisRekap[]; bulanan: b
       <div className="overflow-x-auto">
         <table className="w-full text-sm tabular-nums">
           <thead>
-            <tr className="bg-kepala">
-              <th scope="col" className={`${judulKolom} ${lengket} bg-kepala pl-5`}>Minggu</th>
+            <tr className="bg-cekung">
+              <th scope="col" className={`${judulKolom} ${lengket} bg-cekung pl-5`}>Minggu</th>
               {mesin.map((m) => (
                 <th key={m} scope="col" className={`${judulKolom} text-right`}>{m}</th>
               ))}
@@ -46,12 +46,12 @@ export function TabelRekap({ rekap, bulanan }: { rekap: BarisRekap[]; bulanan: b
             ))}
           </tbody>
           <tfoot>
-            <tr className="border-t-2 border-kepala bg-cekung font-semibold">
+            <tr className="border-t border-garis bg-cekung font-semibold">
               <th scope="row" className={`${lengket} bg-cekung py-3 pr-4 pl-5`}>Total</th>
               {totalMesin.map((kg, i) => (
                 <td key={mesin[i]} className="px-4 py-3 text-right">{ton(kg)}</td>
               ))}
-              <td className="py-3 pr-5 pl-4 text-right text-aksen">{ton(total)}</td>
+              <td className="py-3 pr-5 pl-4 text-right">{ton(total)}</td>
             </tr>
           </tfoot>
         </table>

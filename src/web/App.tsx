@@ -68,7 +68,7 @@ export function App() {
                 aria-label="Pilih bulan"
                 value={bulan}
                 onChange={(e) => setBulan(e.target.value)}
-                className="h-11 w-full appearance-none rounded-lg border border-garis bg-kertas pr-10 pl-3 text-sm font-medium shadow-tombol transition-colors duration-150 hover:border-aksen sm:w-64"
+                className="h-11 w-full appearance-none rounded-lg border border-garis bg-kertas pr-10 pl-3 text-sm font-medium shadow-tombol transition-colors duration-150 hover:border-tinta sm:w-64"
               >
                 <option value="">Semua bulan</option>
                 {pilihanBulan(data).map((p) => (
@@ -86,13 +86,13 @@ export function App() {
       </header>
 
       {galat && (
-        <div role="alert" className="mt-6 flex items-start gap-3 rounded-lg border border-[#a31616] bg-[#fbdedc] px-4 py-3 text-sm text-[#6f0c0c]">
+        <div role="alert" className="mt-6 flex items-start gap-3 rounded-lg border border-[#ecc9c5] bg-[#fbefee] px-4 py-3 text-sm text-[#8f1d1d]">
           <Ikon nama="peringatan" className="size-5 shrink-0" />
           <p className="min-w-0 break-words">{galat}</p>
         </div>
       )}
       {pesan && (
-        <div role="status" className="mt-6 flex items-center gap-3 rounded-lg border border-[#14602a] bg-[#d5ecda] py-1 pr-1 pl-4 text-sm text-[#0c3d1a]">
+        <div role="status" className="mt-6 flex items-center gap-3 rounded-lg border border-[#cddfd0] bg-[#eef4ee] py-1 pr-1 pl-4 text-sm text-[#24512e]">
           <Ikon nama="centang" className="size-5 shrink-0" />
           <p className="min-w-0 flex-1 break-words">{pesan}</p>
           <button type="button" aria-label="Tutup pesan" onClick={() => setPesan('')} className="grid size-11 shrink-0 place-items-center rounded-md transition-colors hover:bg-black/5 active:bg-black/10">
