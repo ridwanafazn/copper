@@ -14,17 +14,17 @@ Urut dari yang paling berisiko, dengan menimbang dua hal: seberapa besar salahny
 - Dasar: semua bon minggu itu naik (rata-rata 1,588 ton, minggu lain 1,098), lalu normal lagi. Salah ketik biasanya cuma kena satu-dua bon.
 - Kalau salah: mesin 3 minggu itu kelebihan sekitar 12,7 ton. Bonnya dikoreksi di file, lalu diunggah ulang.
 
-**3. "Pak, ada 9 bon yang masing-masing tercatat 2 kali, sama persis. Dihitung sekali aja, berapa kali pun munculnya?"** Dugaan saya: iya.
-- Dasar: nomor, jam, mesin, dan jumlahnya sama. Dua pengambilan sungguhan mestinya punya dua nomor bon. Di file ini belum ada yang muncul 3 kali atau lebih.
-- Kalau salah: total kurang 7,850 ton. Aturan bon dobel di `rekap.ts` dihapus, tanpa unggah ulang karena bonnya tetap tersimpan.
-
-**4. "Pak, angka di mesin 4 itu dalam kilo ya?"** Dugaan saya: iya.
+**3. "Pak, angka di mesin 4 itu dalam kilo ya?"** Dugaan saya: iya.
 - Dasar: semua 95 barisnya bulat (`961`), mesin lain pakai titik (`1.235`). Dibaca kilo, angkanya sekelas mesin lain.
 - Kalau salah: mesin 4 meleset seribu kali lipat, dan aturan satuan di `csv.ts` diubah. Dampaknya paling besar, tapi tidak saya taruh di atas karena tidak ada satu baris pun yang formatnya tercampur.
 
-**5. "Pak, jam di bon itu jam bahannya diambil, atau jam admin ngetik?"** Dugaan saya: jam diambil.
+**4. "Pak, jam di bon itu jam bahannya diambil, atau jam admin ngetik?"** Dugaan saya: jam diambil.
 - Dasar: jamnya menyebar sehari semalam, termasuk dini hari.
-- Kalau salah: aturan shift 3 tidak bisa dipercaya di sekitar jam 07.00, dan file perlu kolom jam ambil. Terakhir karena totalnya tidak berubah, hanya ada bon yang pindah minggu: 3 bon hari Senin jaraknya kurang dari setengah jam dari batas itu, misalnya BK-0412 (07.07, 1,235 ton).
+- Kalau salah: aturan shift 3 tidak bisa dipercaya di sekitar jam 07.00, dan file perlu kolom jam ambil. Di bawah mesin 4 karena totalnya tidak berubah, hanya ada bon yang pindah minggu: 3 bon hari Senin jaraknya kurang dari setengah jam dari batas itu, misalnya BK-0412 (07.07, 1,235 ton).
+
+**5. "Pak, bon RETUR itu dihitung ke minggu saat bon retur dibuat, atau ke minggu bon pengambilannya? Retur yang jatuh di minggu lain bisa membuat minggu itu terlihat lebih kecil."** Dugaan saya: ke minggu bon retur dibuat (tanggal dan jam di bon retur itu sendiri).
+- Dasar: pesan Bapak hanya bilang RETUR mengurangi pemakaian, tanpa menyebut bon asalnya. Di file ada 51 bon RETUR, semuanya tanpa keterangan dan tanpa kolom yang menautkan ke bon pengambilan. Satu tercatat dua kali, jadi 50 yang dihitung: 7,338 ton (1,6% dari pengambilan), tiap bon 0,045 sampai 0,290 ton.
+- Kalau salah: hanya retur dengan hari produksi Senin yang bisa berasal dari minggu sebelumnya, yaitu 7 bon, total 1,020 ton, paling besar BK-0782 (0,226 ton, M5). Total 456,676 ton tidak berubah, hanya bergeser antar minggu. Agar bisa ditautkan, file perlu kolom nomor bon asal. Terakhir karena dampaknya paling kecil.
 
 ## 2. Prompt yang paling menentukan
 
